@@ -7,6 +7,7 @@ from filters import filter_residences
 from telegram import send_message, residence_alert
 from database import load_database, save_database
 
+
 def main():
     config = json.loads(Path("config.json").read_text(encoding="utf-8-sig"))
 
@@ -15,40 +16,41 @@ def main():
     print("================================")
 
     database = load_database()
-
     residences = get_residences()
 
     if not residences:
         print("[ERREUR] Aucune residence extraite.")
-        print("Ne pas modifier la base de donnees.")
         sys.exit(1)
 
-    eligible = filter_residences(
-        residences,
-        config["max_price"]
-    )
+    eligible = filter_residences(residences, config["max_price"])
 
-    print(f"[FILTRE] {len(eligible)} logements disponibles sous le budget")
+    print(f"[FILTRE] {len(eligible)} residences disponibles sous le budget")
 
     previous = set(database.get("active", []))
     current = set()
 
     for residence in eligible:
-        current.add(residence["url"])
+        url = residence["url"]
 
-        if residence["url"] not in previous:
-            print(f"[NOUVEAU] {residence['name']} - {residence['price']} EUR")
-            message = residence_alert(residence)
+        if url in previous:
+            current.add(url)
+            continue
 
-            # Si Telegram n'est pas configure, garder l'alerte
-            # en attente au prochain passage.
-            if not send_message(message):
-                continue
+        print(f"[NOUVEAU] {residence['name']} - {residence['price']} EUR")
+
+        message = residence_alert(residence)
+
+        if send_message(message):
+            current.add(url)
+            print("[TELEGRAM] Alerte envoyee.")
+        else:
+            print("[TELEGRAM] Echec : nouvelle tentative au prochain passage.")
 
     database["active"] = sorted(current)
     save_database(database)
 
     print("[OK] Surveillance terminee.")
+
 
 if __name__ == "__main__":
     main()
