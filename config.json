@@ -1,0 +1,11 @@
+﻿{
+  "url": "https://www.arpej.fr/fr/nos-residences/",
+  "max_price": 650,
+  "max_commute_minutes": 60,
+  "departure": "Gare de Saint-Denis",
+  "transport": "public_transport",
+  "frequency_minutes": 10,
+  "currency": "EUR",
+  "charges_included": true,
+  "notify_initial_availability": true
+}
