@@ -4,14 +4,19 @@
 def normalize(text):
     text = str(text or "").lower().strip()
     text = unicodedata.normalize("NFD", text)
-    text = "".join(c for c in text if unicodedata.category(c) != "Mn")
-    return text.replace("-", " ").replace("'", " ")
+    text = "".join(
+        c for c in text
+        if unicodedata.category(c) != "Mn"
+    )
+    return " ".join(
+        text.replace("-", " ").replace("'", " ").split()
+    )
 
 
 def filter_residences(residences, max_price, allowed_cities):
     results = []
 
-    cities = [normalize(city) for city in allowed_cities]
+    cities = {normalize(city) for city in allowed_cities}
 
     for residence in residences:
         if residence["price"] > max_price:
@@ -22,8 +27,7 @@ def filter_residences(residences, max_price, allowed_cities):
 
         residence_city = normalize(residence.get("city", ""))
 
-        if not any(city in residence_city or residence_city in city
-                   for city in cities if city):
+        if residence_city not in cities:
             continue
 
         results.append(residence)

@@ -1,17 +1,17 @@
 ﻿import re
 import requests
 from bs4 import BeautifulSoup
-from urllib.parse import urljoin
 
 URL = "https://www.arpej.fr/fr/nos-residences/"
 
 HEADERS = {
-    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131.0 Safari/537.36",
+    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/131.0 Safari/537.36",
     "Accept-Language": "fr-FR,fr;q=0.9"
 }
 
+
 def get_residences():
-    print("[ARPEJ] Recuperation de la page...")
+    print("[ARPEJ] Recuperation du catalogue...")
 
     response = requests.get(URL, headers=HEADERS, timeout=30)
     response.raise_for_status()
@@ -20,80 +20,76 @@ def get_residences():
     residences = []
     seen = set()
 
-    for link in soup.find_all("a", href=True):
+    items = soup.select("li.residences-index__item")
+
+    for item in items:
+        link = item.find("a", href=True)
+
+        if not link:
+            continue
+
         name = link.get_text(" ", strip=True)
-        href = link["href"]
+        url = link["href"]
 
-        if not name or len(name) < 3:
+        city_block = item.find_parent("li", class_="residences-index__city")
+
+        if not city_block:
             continue
 
-        if "residence" not in href.lower() and "/fr/" not in href.lower():
+        city_element = city_block.select_one(
+            ".residences-index__city-name"
+        )
+
+        if not city_element:
             continue
 
-        # Recherche du bloc contenant le prix et la disponibilite
-        node = link
-        context = ""
+        city = city_element.get_text(" ", strip=True)
 
-        for _ in range(5):
-            if node is None:
-                break
-
-            candidate = node.get_text(" ", strip=True)
-
-            if (
-                re.search(r"\d[\d\s,.]*\s*€", candidate)
-                and ("disponible" in candidate.lower() or "complet" in candidate.lower())
-            ):
-                context = candidate
-                break
-
-            node = node.parent
-
-        if not context:
-            continue
+        meta = " ".join(
+            element.get_text(" ", strip=True)
+            for element in item.select(".residences-index__meta")
+        )
 
         price_match = re.search(
-            r"(?:dès|a partir de)\s*([\d\s.,]+)\s*€",
-            context,
+            r"dès\s*([\d\s\u00a0,.]+)\s*€",
+            meta,
             re.IGNORECASE
         )
 
         if not price_match:
             continue
 
-        price_text = price_match.group(1).replace(" ", "").replace(",", ".")
-        price = float(price_text)
+        price_text = price_match.group(1)
+        price_text = price_text.replace(" ", "").replace("\u00a0", "")
+        price_text = price_text.replace(",", ".")
+
+        try:
+            price = float(price_text)
+        except ValueError:
+            continue
 
         available_match = re.search(
             r"(\d+)\s+disponible",
-            context,
+            meta,
             re.IGNORECASE
         )
 
         available = int(available_match.group(1)) if available_match else 0
 
-        complete = "complet" in context.lower()
-
-        if complete:
+        if "complet" in meta.lower():
             available = 0
 
-        # Recuperation indicative de la ville
-        city_node = link.find_previous(["strong", "b"])
-        city = city_node.get_text(" ", strip=True) if city_node else "Ile-de-France"
-
-        full_url = urljoin(URL, href)
-
-        if full_url in seen:
+        if url in seen:
             continue
 
-        seen.add(full_url)
+        seen.add(url)
 
         residences.append({
             "name": name,
             "city": city,
             "price": price,
             "available": available,
-            "url": full_url,
+            "url": url,
             "commute_minutes": None
         })
 

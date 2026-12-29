@@ -9,7 +9,9 @@ from database import load_database, save_database
 
 
 def main():
-    config = json.loads(Path("config.json").read_text(encoding="utf-8-sig"))
+    config = json.loads(
+        Path("config.json").read_text(encoding="utf-8-sig")
+    )
 
     print("================================")
     print("       ARPEJ NOTIFIER")
@@ -28,7 +30,10 @@ def main():
         config["allowed_cities"]
     )
 
-    print(f"[FILTRE] {len(eligible)} residences correspondent aux criteres.")
+    print(
+        f"[FILTRE] {len(eligible)} disponibilites "
+        "correspondent aux criteres."
+    )
 
     previous = set(database.get("active", []))
     current = set()
@@ -42,7 +47,8 @@ def main():
 
         print(
             f"[NOUVEAU] {residence['name']} - "
-            f"{residence['city']} - {residence['price']} EUR"
+            f"{residence['city']} - "
+            f"{residence['price']} EUR"
         )
 
         message = residence_alert(residence)
