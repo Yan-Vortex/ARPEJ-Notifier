@@ -1,4 +1,34 @@
-﻿{
-  "active": [],
-  "last_check": null
+{
+  "active": [
+    "https://www.arpej.fr/fr/residence/alexandre-manceau-residence-etudiante-palaiseau/",
+    "https://www.arpej.fr/fr/residence/alexandre-manceau-residence-jeunes-actifs-palaiseau/",
+    "https://www.arpej.fr/fr/residence/campuseo-residence-jeunes-actifs-velizy-villacoublay/",
+    "https://www.arpej.fr/fr/residence/claudie-haignere-palaiseau/",
+    "https://www.arpej.fr/fr/residence/du-technopole-residence-etudiante-brest/",
+    "https://www.arpej.fr/fr/residence/epigone-residence-etudiante-grenoble/",
+    "https://www.arpej.fr/fr/residence/etudiante-le-tandem-metz/",
+    "https://www.arpej.fr/fr/residence/etudiante-vivaldi-villeneuve-dascq/",
+    "https://www.arpej.fr/fr/residence/infanti-residence-etudiante-oullins/",
+    "https://www.arpej.fr/fr/residence/jean-zay-residence-jeunes-actifs-cesson/",
+    "https://www.arpej.fr/fr/residence/jean-zayresidence-etudiante-cesson/",
+    "https://www.arpej.fr/fr/residence/les-bruyeres-residence-etudiante-rennes/",
+    "https://www.arpej.fr/fr/residence/pierre-gilles-de-gennes-residence-etudiante-villejuif/",
+    "https://www.arpej.fr/fr/residence/pierrefitte-sur-seine/",
+    "https://www.arpej.fr/fr/residence/recouvrance-residence-etudiante-brest/",
+    "https://www.arpej.fr/fr/residence/residence-etudiante-georges-melies-montreuil/",
+    "https://www.arpej.fr/fr/residence/residence-etudiante-henri-langlois-bois-darcy/",
+    "https://www.arpej.fr/fr/residence/residence-etudiante-internat-valerieux-chambery/",
+    "https://www.arpej.fr/fr/residence/residence-etudiante-la-fayette-technopole-metz/",
+    "https://www.arpej.fr/fr/residence/residence-etudiante-larose-gennevilliers/",
+    "https://www.arpej.fr/fr/residence/residence-etudiante-marseille/",
+    "https://www.arpej.fr/fr/residence/residence-etudiante-poseidon-cergy-pontoise/",
+    "https://www.arpej.fr/fr/residence/residence-etudiante-vol-de-nuit-rennes/",
+    "https://www.arpej.fr/fr/residence/residence-etudiants-le-vesinet-medicis-arpej/",
+    "https://www.arpej.fr/fr/residence/residence-etudiants-toulon-campus-gasquet-arpej/",
+    "https://www.arpej.fr/fr/residence/residence-jeune-actif-roubaix/",
+    "https://www.arpej.fr/fr/residence/saint-luc-residence-etudiante-brest/",
+    "https://www.arpej.fr/fr/residence/terre-des-hommes-residence-etudiante-bruz/",
+    "https://www.arpej.fr/fr/residence/univercity-residence-etudiante-chambery/"
+  ],
+  "last_check": "2026-12-29T16:54:09.171580+00:00"
 }
