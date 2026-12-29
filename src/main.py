@@ -22,9 +22,13 @@ def main():
         print("[ERREUR] Aucune residence extraite.")
         sys.exit(1)
 
-    eligible = filter_residences(residences, config["max_price"])
+    eligible = filter_residences(
+        residences,
+        config["max_price"],
+        config["allowed_cities"]
+    )
 
-    print(f"[FILTRE] {len(eligible)} residences disponibles sous le budget")
+    print(f"[FILTRE] {len(eligible)} residences correspondent aux criteres.")
 
     previous = set(database.get("active", []))
     current = set()
@@ -36,7 +40,10 @@ def main():
             current.add(url)
             continue
 
-        print(f"[NOUVEAU] {residence['name']} - {residence['price']} EUR")
+        print(
+            f"[NOUVEAU] {residence['name']} - "
+            f"{residence['city']} - {residence['price']} EUR"
+        )
 
         message = residence_alert(residence)
 
